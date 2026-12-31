@@ -2,11 +2,15 @@
 
 # Agente ou skill?
 
+[![testes](https://github.com/pablostefan/agente-ou-skill/actions/workflows/testes.yml/badge.svg)](https://github.com/pablostefan/agente-ou-skill/actions/workflows/testes.yml)
+
 Você conta a sua ideia, e uma entrevista curta descobre se ela pede uma **skill**, um **agente** ou algo ainda mais simples. Depois, monta o arquivo com você.
 
 O projeto também confere skills e agentes de outras pessoas **antes** de você instalar, à procura de sinais de malware.
 
-É um plugin para o [Claude Code](https://code.claude.com/docs). As skills também funcionam no Codex. Tudo em português, pensado para quem está começando.
+É um plugin para o [Claude Code](https://code.claude.com/docs) e o [Antigravity](https://antigravity.google/docs/plugins), em português e pensado para quem está começando. As skills também podem ser copiadas para o Codex.
+
+Veio ver como o projeto foi feito? Vá para [Para quem avalia o código](#para-quem-avalia-o-código).
 
 ## A diferença, na cozinha
 
@@ -25,9 +29,17 @@ No Claude Code:
 /plugin install agente-ou-skill@pablostefan
 ```
 
+No Antigravity, pelo terminal:
+
+```bash
+agy plugin install https://github.com/pablostefan/agente-ou-skill
+```
+
 Para o verificador, você também precisa do `git` e do [`uv`](https://docs.astral.sh/uv/getting-started/installation/). Codex, nuvem e desinstalação estão em [Como usar](docs/06-como-usar.md).
 
 ## Usar
+
+Os comandos abaixo são do Claude Code. No Antigravity, use `/montar` e `/conferir`.
 
 ### Montar
 
@@ -92,9 +104,22 @@ São amostras pequenas, criadas por nós, então servem para mostrar o comportam
 | [3. Escrever uma skill](docs/03-escrever-skill.md) | Fazer uma receita que a IA segue |
 | [4. Escrever um agente](docs/04-escrever-agente.md) | Definir papel, permissões e resposta |
 | [5. Segurança](docs/05-seguranca.md) | Saber o que pode vir escondido e como conferir |
-| [6. Como usar](docs/06-como-usar.md) | Instalar, usar no Codex e resolver problemas |
+| [6. Como usar](docs/06-como-usar.md) | Instalar em cada ferramenta e resolver problemas |
 | [Fontes](docs/fontes.md) | Ver de onde veio cada recomendação |
-| [Decisões](docs/decisoes.md) | Saber por que o projeto é assim |
+
+## Para quem avalia o código
+
+| Se quiser ver | Abra |
+|---|---|
+| As partes, as dependências e as proteções | [Arquitetura](docs/arquitetura.md) |
+| O que foi escolhido, o que ficou de fora e por quê | [Decisões](docs/decisoes.md) |
+| O código principal | [`skills/conferir/scripts`](skills/conferir/scripts), a partir de `conferir.py` |
+| Como um ataque vira teste | [`tests/test_conferir.py`](tests/test_conferir.py) |
+| Como a entrevista foi medida | [`evals/avaliar.py`](evals/avaliar.py) |
+| As regras que pessoas e IAs seguem aqui | [AGENTS.md](AGENTS.md) |
+| Como propor uma mudança | [CONTRIBUTING.md](CONTRIBUTING.md) |
+
+O projeto foi feito com ajuda de IA. A `main` só recebe mudanças por pull request, com os testes e a busca por segredos aprovados.
 
 ## Estrutura
 

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agente-ou-skill",
+  "displayName": "Agente ou skill",
+  "version": "1.1.0",
+  "description": "Entrevista você, diz se a ideia pede skill, agente ou outra peça, monta com você e confere o que vem de fora antes de instalar.",
+  "suggestedPrompts": [
+    "Quero um agente para escrever as notas de versão do meu app",
+    "Isso é melhor como skill ou como agente?",
+    "Confira esta skill antes de eu instalar"
+  ],
+  "author": { "name": "Pablo Stefan" },
+  "homepage": "https://github.com/pablostefan/agente-ou-skill",
+  "repository": "https://github.com/pablostefan/agente-ou-skill",
+  "license": "MIT",
+  "keywords": ["skills", "subagents", "seguranca", "entrevista", "portugues"]
+}

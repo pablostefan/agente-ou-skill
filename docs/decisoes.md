@@ -49,3 +49,9 @@ A medida de "entrevistou" é simples: a resposta tem de 1 a 6 perguntas e não t
 ## Este repositório reprova no próprio verificador
 
 As skills `montar` e a de exemplo passam limpas. Já o repositório inteiro e a skill `conferir` dão "não instale", porque a lista de perigos e os testes descrevem ataques. Preferimos deixar assim a criar uma exceção para nós mesmos, já que um autor mal-intencionado usaria a mesma porta.
+
+## O agente leitor só carrega no Claude Code
+
+O Antigravity usa outros nomes de ferramenta e exige uma lista no campo `tools`, então ignora `leitor-desconfiado.md` e o validador dele acusa um erro. Os dois formatos não cabem no mesmo arquivo, e um nome de ferramenta errado pode travar o agente por lá, segundo a [documentação](https://antigravity.google/docs/subagents).
+
+A skill `conferir` já previa essa falta: ela pede um subagente que só leia e entrega a lista de perigos. No teste de 31/12/2026, o Antigravity usou o subagente de pesquisa dele e concluiu a conferência. Um segundo arquivo de agente só valeria a pena se esse caminho falhasse no uso real.

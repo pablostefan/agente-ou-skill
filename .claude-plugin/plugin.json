@@ -1,7 +1,7 @@
 {
   "name": "agente-ou-skill",
   "description": "Entrevista você, diz se a sua ideia pede skill, agente ou outra coisa, monta com você e confere skills e agentes de fora antes de instalar.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": { "name": "Pablo Stefan" },
   "homepage": "https://github.com/pablostefan/agente-ou-skill",
   "repository": "https://github.com/pablostefan/agente-ou-skill",
