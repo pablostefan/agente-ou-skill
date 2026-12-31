@@ -17,15 +17,9 @@ Cada skill carrega primeiro só o nome e a descrição. O corpo entra na convers
 
 ## O verificador por dentro
 
-```mermaid
-flowchart TD
-    C[conferir.py<br/>entrada, veredito e relatório] --> O[origem.py<br/>pasta ou GitHub vira cópia local]
-    C --> V[verificador.py<br/>roda o SkillSpector]
-    C --> R[regras.py<br/>regras próprias]
-    V --> R
-    O --> G[(git)]
-    V --> S[(SkillSpector)]
-```
+<img src="img/arquitetura.svg" width="480" alt="conferir.py é a entrada e usa origem.py, verificador.py e regras.py. origem.py usa o git. verificador.py usa o SkillSpector e regras.py. Em verde, os programas de fora.">
+
+Em verde, os programas de fora.
 
 - `regras.py` não usa rede nem outro módulo. Recebe uma pasta e devolve achados.
 - `origem.py` é o único que conhece o `git`, e `verificador.py`, o único que conhece o SkillSpector. Trocar um deles não mexe nas regras.

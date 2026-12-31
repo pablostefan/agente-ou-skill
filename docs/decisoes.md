@@ -74,6 +74,6 @@ O Antigravity usa outros nomes de ferramenta e exige uma lista no campo `tools`,
 
 A skill `conferir` já previa essa falta: ela pede um subagente que só leia e entrega a lista de perigos. No teste de 31/12/2026, o Antigravity usou o subagente de pesquisa dele e concluiu a conferência. Um segundo arquivo de agente só valeria a pena se esse caminho falhasse no uso real.
 
-## Diagramas do README como imagem
+## Diagramas como imagem
 
-Os diagramas do README e de Segurança são arquivos SVG em `docs/img`. Antes eram desenhados pelo próprio GitHub, a partir de texto (Mermaid). Na conferência de 31/12/2026, saíram cortados ou em branco em parte das vezes, e no celular os botões do GitHub cobriam o resultado. O custo é editar o desenho à mão quando o fluxo mudar.
+Os diagramas são arquivos SVG em `docs/img`. Antes eram desenhados pelo próprio GitHub, a partir de texto (Mermaid). Na conferência de 31/12/2026, saíram cortados ou em branco em parte das vezes, e no celular os botões do GitHub cobriam o resultado. O custo é editar o desenho à mão quando o fluxo mudar.
