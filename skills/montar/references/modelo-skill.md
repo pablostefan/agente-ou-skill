@@ -14,6 +14,13 @@ description: Escreve as notas de uma versão a partir dos commits. Use quando pe
 2. Separe em Novidades, Correções e Mudanças que quebram algo.
 3. Escreva cada item do ponto de vista de quem usa.
 
+## Exemplo
+
+Entrada: `fix: null pointer no upload`
+Saída: O app não fecha mais ao enviar um arquivo.
+
+A saída conta o que a pessoa percebe, e não o que mudou no código.
+
 Pronto quando: todo commit que o usuário percebe aparece uma vez, e nenhum interno aparece.
 ```
 
@@ -30,8 +37,9 @@ Pronto quando: todo commit que o usuário percebe aparece uma vez, e nenhum inte
 - [ ] `description` diz o que faz e quando usar, com as palavras que a pessoa usaria. É só isso que a IA vê antes de decidir abrir a skill.
 - [ ] O texto traz o que a IA não teria como saber. Conhecimento geral fica de fora.
 - [ ] Explica o motivo das regras importantes, para a IA acertar também no caso que você não previu.
+- [ ] Se o formato ou o tom importa, traz exemplos de entrada e saída aprovados pela pessoa, com a regra que eles mostram.
 - [ ] Diz como saber que terminou.
 - [ ] Menos de 500 linhas. Detalhe que só às vezes é usado vai para `references/`, com um link que diz quando abrir.
 - [ ] Trabalho exato e repetido, como converter ou validar, vira arquivo em `scripts/`.
-- [ ] Nenhuma senha, chave ou caminho que só existe no seu computador.
+- [ ] Nenhuma senha, chave, dado pessoal (inclusive nos exemplos) ou caminho que só existe no seu computador.
 - [ ] Se faz algo sem volta, como publicar ou apagar, pede confirmação. No Claude Code, `disable-model-invocation: true` deixa a skill ser chamada só pela pessoa.

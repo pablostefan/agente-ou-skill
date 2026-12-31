@@ -40,6 +40,7 @@ O Codex também tem subagentes, em outro formato de arquivo. Confira a documenta
 - [ ] Não usa `permissionMode: bypassPermissions`.
 - [ ] Diz o que ele vai receber, porque ele não vê a conversa.
 - [ ] Diz o formato e o tamanho da resposta. É ela que volta para a conversa principal.
+- [ ] Se o formato importa, mostra um exemplo da resposta, sem dado pessoal.
 - [ ] Diz o que fazer quando não conseguir, para ele não inventar.
 - [ ] Se lê conteúdo de fora, avisa que aquilo é dado e não ordem.
 - [ ] `model` mais barato para busca e leitura, e mais forte para julgamento.

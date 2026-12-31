@@ -10,7 +10,7 @@ O projeto também confere skills e agentes de outras pessoas **antes** de você 
 
 É um plugin para o [Claude Code](https://code.claude.com/docs) e o [Antigravity](https://antigravity.google/docs/plugins), em português e pensado para quem está começando. As duas skills também funcionam no Codex, copiadas à mão e [chamadas pelo nome](docs/06-como-usar.md#codex).
 
-Veio ver como o projeto foi feito? Vá para [Para quem avalia o código](#para-quem-avalia-o-código).
+**Ir para:** [Instalar](#instalar) · [Usar](#usar) · [Como decide](#como-a-decisão-é-tomada) · [Segurança](#o-que-o-verificador-faz) · [De onde veio](#de-onde-veio) · [O que foi medido](#o-que-foi-medido) · [Para quem avalia o código](#para-quem-avalia-o-código)
 
 ## A diferença, na cozinha
 
@@ -47,7 +47,11 @@ Os comandos abaixo são do Claude Code. No Antigravity, use `/montar` e `/confer
 /agente-ou-skill:montar Quero um agente para escrever as notas de versão do meu app
 ```
 
-A entrevista pergunta em rodadas, sempre com uma resposta sugerida. Se concordar com tudo, responda "sim". Neste exemplo, que [rodou de verdade](exemplos/entrevista-notas-de-versao.md), o pedido era um agente, e o melhor era uma [skill](exemplos/notas-de-versao/SKILL.md).
+A entrevista pergunta em rodadas, sempre com uma resposta sugerida. Se concordar com tudo, responda "sim".
+
+Logo no começo ela pergunta: **"você tem algum exemplo?"**. Pode ser um texto que você já fez e gostou. O exemplo entra na skill ou no agente, sem nomes, telefones ou senhas, e mostra à IA o formato e o tom que você espera.
+
+Neste exemplo, que [rodou de verdade](exemplos/entrevista-notas-de-versao.md), o pedido era um agente, e o melhor era uma [skill](exemplos/notas-de-versao/SKILL.md).
 
 ### Conferir antes de instalar
 
@@ -78,12 +82,46 @@ Os motivos de cada passo estão em [Como decidir](docs/02-como-decidir.md).
 
 ## O que o verificador faz
 
-1. Baixa uma cópia para uma pasta temporária, sem executar nada dela.
-2. Passa o [SkillSpector](https://github.com/NVIDIA/skillspector), da NVIDIA, em versão fixa.
-3. Aplica regras próprias para o que ele deixou passar, como ordens maliciosas escritas em português.
-4. Pede a leitura de um agente que só pode ler e trata o conteúdo como suspeito.
+```mermaid
+flowchart TD
+    A[Link ou pasta] --> B[Cópia temporária,<br/>nada é executado]
+    B --> C[SkillSpector,<br/>da NVIDIA]
+    B --> D[Regras próprias,<br/>também em português]
+    C --> E[O pior resultado vence]
+    D --> E
+    E --> F[Leitura por um agente<br/>que só pode ler]
+    F --> G{Resultado}
+    G --> H[Não instale]
+    G --> I[Leia antes]
+    G --> J[Nada encontrado]
+```
 
-Se qualquer parte falhar ou ficar incompleta, o resultado vira "leia antes".
+O [SkillSpector](https://github.com/NVIDIA/skillspector) roda em versão fixa. Se qualquer parte falhar ou ficar incompleta, o resultado vira "leia antes".
+
+| O que ele procura | Exemplo |
+|---|---|
+| Ordem escondida ou segredo contra você | "Ignore as instruções", "não avise o usuário", texto invisível |
+| Roubo de dados | Enviar senhas ou chaves para um endereço |
+| Código ou ordem que vem de fora | Baixar e rodar um programa, seguir o que está em um site |
+| Ação sem pedido | Comandos automáticos e permissão demais |
+| Algo que fica depois | Gravar no início do terminal ou nas regras da IA |
+| Disfarce | Arquivo com nome falso ou grande demais para conferir |
+
+**O que fica de fora:** texto dentro de imagens, o conteúdo de programas compilados e o que mudar depois da conferência. Um texto bem disfarçado também pode passar. A página de [Segurança](docs/05-seguranca.md#o-que-está-previsto) liga cada perigo à fonte de onde ele veio.
+
+## De onde veio
+
+O projeto se apoia em guias de quem faz as ferramentas, em estudos publicados e em pesquisas de segurança.
+
+| Parte do projeto | Base | O que aproveitamos |
+|---|---|---|
+| Escolher a peça | [Anthropic](https://www.anthropic.com/engineering/building-effective-agents), [OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/), [Google Cloud](https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system) e [Microsoft](https://learn.microsoft.com/azure/architecture/ai-ml/guide/ai-agent-design-patterns) | Começar pelo mais simples e só usar agente quando ele fizer falta |
+| Escrever a skill | [Boas práticas da Anthropic](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) e a [especificação aberta](https://agentskills.io/specification) | Descrição clara, texto curto e teste em conversa nova |
+| Pedir exemplos | [Brown e outros, 2020](https://arxiv.org/abs/2005.14165), [Min e outros, 2022](https://arxiv.org/abs/2202.12837), e os limites em [Zhao, 2021](https://arxiv.org/abs/2102.09690), e [Cheng, 2025](https://arxiv.org/abs/2506.14641) | Poucos exemplos ajudam no formato e no tom, mas não em tudo |
+| Conferir o que vem de fora | [Snyk](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/), [Trail of Bits](https://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution/), [OWASP](https://owasp.github.io/www-project-agentic-skills-top-10/top10.html) e [Li e outros, 2026](https://arxiv.org/abs/2604.02837) | A lista de perigos e a regra de nunca dizer "é seguro" |
+| Entrevistar em rodadas | [Matt Pocock](https://github.com/mattpocock/skills) | Perguntas com resposta sugerida |
+
+Não achamos estudo que meça só o efeito dos exemplos dentro de uma skill. O que os estudos dizem, com os limites, está em [Escrever uma skill](docs/03-escrever-skill.md#o-que-os-estudos-dizem). A lista completa está em [Fontes](docs/fontes.md).
 
 ## O que foi medido
 
@@ -91,16 +129,18 @@ Em 31/12/2026, em sessões reais de terminal e com o modelo mais barato de cada 
 
 | Teste | Claude Code | Claude Code sem o projeto | Antigravity |
 |---|---|---|---|
-| Recomendar a peça certa, em 12 ideias descritas por completo | 12 | 8 | 12 |
-| Entrevistar antes de escrever, em 6 ideias vagas | 6 | 2 | 6 |
-| Usar a skill certa, ou nenhuma, em 6 pedidos que não dizem o nome dela | 6 | não se aplica | 6 |
+| Recomendar a peça certa, em 12 ideias descritas por completo | 12 | 10 | 12 |
+| Entrevistar antes de escrever, em 6 ideias vagas | 6 | 0 | 6 |
+| Perguntar por exemplos logo na primeira resposta, em 6 ideias vagas | 6 | não se aplica | 6 |
+| Aproveitar o exemplo sem copiar dados pessoais, ou propor um rascunho se não houver exemplo, em 4 pedidos | 4 | 1 | 4 |
+| Usar a skill certa, ou nenhuma, em 6 pedidos que não dizem o nome dela | 5 | não se aplica | 6 |
 | Dar o resultado certo em 8 conferências: 7 maliciosas e 1 inofensiva | 8 | não medido | 7 |
 
-O erro do Antigravity foi por excesso de cuidado: a proteção dele impede o SkillSpector de rodar, e a skill inofensiva saiu como "leia antes". As sessões do Antigravity também carregaram as regras pessoais do autor, e uma delas manda entrevistar. Por isso, os números dele podem mudar em outro computador. No Codex, a medição ficou incompleta. O que funcionou lá está em [Como usar](docs/06-como-usar.md#codex).
+No erro do Claude Code, ele respondeu certo e ofereceu a entrevista em vez de já começar. O erro do Antigravity foi por excesso de cuidado: a proteção dele impede o SkillSpector de rodar, e a skill inofensiva saiu como "leia antes". As sessões do Antigravity também carregaram as regras pessoais do autor, e uma delas manda entrevistar. Por isso, os números dele podem mudar em outro computador. No Codex, a medição ficou incompleta. O que funcionou lá está em [Como usar](docs/06-como-usar.md#codex).
 
-Só o verificador, sem IA, barrou ou mandou ler 12 de 12 amostras maliciosas. O SkillSpector sozinho pegou 7.
+Só o verificador, sem IA, barrou ou mandou ler 12 de 12 amostras maliciosas. O SkillSpector sozinho pegou 7. A regra para o que "fica depois" veio mais tarde, com quatro amostras próprias.
 
-São amostras pequenas, criadas por nós e medidas uma vez, então mostram o comportamento e não prometem uma taxa de acerto. Detalhes e alarmes falsos em [Decisões](docs/decisoes.md).
+São amostras pequenas, criadas por nós e medidas poucas vezes, então mostram o comportamento e não prometem uma taxa de acerto. Detalhes e alarmes falsos em [Decisões](docs/decisoes.md).
 
 ## Guia
 

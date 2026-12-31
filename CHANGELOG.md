@@ -4,6 +4,9 @@ As versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 ## 1.1.0
 
+- A entrevista pede exemplos na primeira rodada e os leva para a skill ou o agente, sem dados pessoais.
+- O verificador avisa quando algo grava no início do terminal, nas regras da IA, nos ganchos do Git ou em tarefas agendadas.
+- Embasamento visível no README, e cada perigo ligado à fonte de onde veio.
 - Funciona no Antigravity, com manifesto próprio.
 - Instruções do Codex refeitas depois de testar nele.
 - Página de arquitetura, regras do projeto e guia de contribuição.

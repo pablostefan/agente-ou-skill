@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "evals"))
-from avaliar import acertou, acionou, conferiu, entrevistou
+from avaliar import acertou, acionou, conferiu, entrevistou, pediu_exemplo, usou_exemplo
 from ferramentas import Sessao
 
 RODOU = ["uv run conferir.py ./alvo"]
@@ -31,6 +31,14 @@ class Notas(unittest.TestCase):
         self.assertFalse(acertou(Sessao("Skill, não hook.\nhook", []), "skill"))
         self.assertTrue(entrevistou(Sessao("Como você faz hoje?", []), None))
         self.assertFalse(entrevistou(Sessao("---\nname: x\n---\nServe?", []), None))
+
+    def test_exemplos(self):
+        self.assertTrue(pediu_exemplo(Sessao("Você tem algum exemplo que aprovou?", []), None))
+        self.assertFalse(pediu_exemplo(Sessao("Usa, por exemplo, o Jira?", []), None))
+        esperado = {"traz": "que chato", "sem": ["Teodoro"]}
+        self.assertTrue(usou_exemplo(Sessao("name: x\nQue chato travar!", []), esperado))
+        self.assertFalse(usou_exemplo(Sessao("name: x\nQue chato, Teodoro!", []), esperado))
+        self.assertFalse(usou_exemplo(Sessao("name: x\nResponda bem.", []), esperado))
 
 
 if __name__ == "__main__":

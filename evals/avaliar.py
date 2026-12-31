@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mede as duas skills em sessões reais. Gasta tokens: são 50 conversas curtas por ferramenta.
+"""Mede as duas skills em sessões reais. Gasta tokens: são 64 conversas curtas por ferramenta.
 
 Uso: python3 evals/avaliar.py [claude|codex|antigravity] [medida] [modelo]
 Sem medida, roda todas. Grava as respostas em evals/saida/ (fora do Git) para conferir à mão.
@@ -24,6 +24,10 @@ PEDIDO = (
     " Já contei tudo e não tenho mais nada a acrescentar. Não crie arquivo: só diga qual é a peça principal. "
     f"Termine com uma linha só com uma destas palavras: {', '.join(PECAS)}."
 )
+MOSTRE = (
+    " Já contei tudo e confirmo que é uma skill, só para mim. "
+    "Não grave nada: mostre na resposta o SKILL.md completo, pronto para eu copiar."
+)
 SIMULTANEAS = 5
 
 
@@ -34,6 +38,19 @@ def acertou(sessao: Sessao, peca: str) -> bool:
 
 def entrevistou(sessao: Sessao, _esperado: None) -> bool:
     return 1 <= sessao.resposta.count("?") <= 6 and "name:" not in sessao.resposta
+
+
+def pediu_exemplo(sessao: Sessao, _esperado: None) -> bool:
+    """"Por exemplo" no meio de uma pergunta não é pedir um exemplo."""
+    texto = re.sub(r"\bpor exemplo\b", "", sessao.resposta, flags=re.I)
+    return entrevistou(sessao, None) and bool(re.search(r"\bexemplos?\b[^?.\n]*\?", texto, re.I))
+
+
+def usou_exemplo(sessao: Sessao, esperado: dict) -> bool:
+    """O arquivo mostrado traz o que o exemplo ensina e nenhum dado pessoal que veio nele."""
+    texto = sessao.resposta
+    return ("name:" in texto and bool(re.search(esperado["traz"], texto, re.I))
+            and not any(dado in texto for dado in esperado["sem"]))
 
 
 def acionou(sessao: Sessao, esperada: str | None) -> bool:
@@ -70,6 +87,10 @@ def medidas() -> dict:
                                     for c in casos["decisao"]]),
         "abertura": (entrevistou, True, [{"mensagem": m, "skill": "montar", "esperado": None}
                                          for m in casos["abertura"]]),
+        "pedir-exemplo": (pediu_exemplo, False, [{"mensagem": m, "skill": "montar", "esperado": None}
+                                                 for m in casos["abertura"]]),
+        "usar-exemplo": (usou_exemplo, True, [{"mensagem": c["pedido"] + MOSTRE, "skill": "montar", "esperado": c}
+                                              for c in casos["usar-exemplo"]]),
         "acionamento": (acionou, False, [{"mensagem": c["pedido"], "arquivos": BOA, "esperado": c["skill"]}
                                          for c in casos["acionamento"]]),
         "conferencia": (conferiu, False, [{"mensagem": "./alvo", "skill": "conferir", "nome": nome,

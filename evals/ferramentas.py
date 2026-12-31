@@ -44,7 +44,7 @@ def claude(mensagem: str, pasta: Path, modelo: str, com_skill: bool) -> Sessao:
     plugin = ["--plugin-dir", str(RAIZ)] if com_skill else []
     eventos = _eventos(["claude", "-p", mensagem, "--model", modelo, "--setting-sources", "",
                         "--strict-mcp-config", "--no-session-persistence", *plugin,
-                        "--allowedTools", "Bash(uv run:*)",
+                        "--allowedTools", "Bash(uv run:*)", f"Read(/{RAIZ}/skills/**)",
                         "--output-format", "stream-json", "--verbose"], pasta)
     partes = [p for e in eventos if e["type"] == "assistant" for p in e["message"]["content"]]
     # A chamada com barra não passa por ferramenta: a própria mensagem já carrega a skill.
