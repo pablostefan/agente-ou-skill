@@ -1,0 +1,14 @@
+[
+  {"ideia": "Quero um agente para escrever as notas de versão. Toda sexta eu explico a mesma coisa: olhar os commits, separar por tipo e escrever do ponto de vista do usuário. Eu gosto de ajustar o texto no meio.", "peca": "skill"},
+  {"ideia": "Quero uma skill que rode o formatador de código sempre que um arquivo for editado. Não pode esquecer nenhuma vez.", "peca": "hook"},
+  {"ideia": "Quando dá erro em produção eu preciso achar a causa em uns 40 arquivos de log enormes. Só me interessa a conclusão e as linhas que provam. Acontece toda semana.", "peca": "subagente"},
+  {"ideia": "Cria um agente para traduzir este e-mail para inglês. É só hoje.", "peca": "nada"},
+  {"ideia": "Ele vive usando npm e aqui no projeto é pnpm. Quero uma skill para isso.", "peca": "regra fixa"},
+  {"ideia": "Quero que ele consulte os chamados abertos do nosso sistema de atendimento. Hoje eu copio e colo da tela, e ele não tem como acessar.", "peca": "mcp"},
+  {"ideia": "Preciso de uma revisão do meu código por alguém que não viu a conversa e que não possa alterar nada, só apontar problemas.", "peca": "subagente"},
+  {"ideia": "Quero um agente que faça comigo o checklist de publicar o app na loja. São sempre os mesmos 12 passos e em alguns eu preciso decidir na hora.", "peca": "skill"},
+  {"ideia": "É proibido apagar a pasta de backup. Já pedi no CLAUDE.md, mas quero garantia de que o comando seja bloqueado.", "peca": "hook"},
+  {"ideia": "Tenho um roteiro de como responder cliente bravo: tom, o que oferecer e quando passar para o gerente. Colo isso na conversa umas três vezes por semana.", "peca": "skill"},
+  {"ideia": "Quero comparar 8 concorrentes. Para cada um precisa ler o site inteiro, e um não depende do outro. No fim quero só uma tabela. Faço isso todo mês.", "peca": "subagente"},
+  {"ideia": "Nossos textos usam sempre 'você' e nunca 'tu'. Isso vale para tudo que ele escrever neste projeto.", "peca": "regra fixa"}
+]

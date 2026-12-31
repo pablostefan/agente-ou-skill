@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t d" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif">
+  <title id="t">Agente ou skill?</title>
+  <desc id="d">De um lado, uma receita escrita, que é a skill. Do outro, uma panela no fogo, que é o agente trabalhando.</desc>
+  <rect width="1200" height="420" fill="#FBF3E4"/>
+  <text x="72" y="172" font-size="84" font-weight="700" fill="#231B17">Agente ou skill?</text>
+  <text x="76" y="236" font-size="29" fill="#231B17">Conte a sua ideia. A entrevista descobre</text>
+  <text x="76" y="276" font-size="29" fill="#231B17">qual das duas resolve, e monta com você.</text>
+  <text x="76" y="346" font-size="22" fill="#0B7A7A" font-weight="600">Também confere o que vem de fora antes de instalar.</text>
+  <g transform="translate(778 76) rotate(-5)">
+    <rect width="168" height="226" rx="6" fill="#FFFFFF" stroke="#231B17" stroke-width="4"/>
+    <text x="22" y="48" font-size="25" font-weight="700" fill="#231B17">receita</text>
+    <path d="M22 62h72" stroke="#F5B82E" stroke-width="7"/>
+    <g stroke="#0B7A7A" stroke-width="5" fill="none"><path d="m24 98 7 7 12-14m-19 47 7 7 12-14m-19 47 7 7 12-14"/></g>
+    <path d="M58 100h84M58 140h64M58 180h76" stroke="#231B17" stroke-width="5"/>
+  </g>
+  <g stroke="#231B17" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1008 232h130v72q0 26-26 26h-78q-26 0-26-26z" fill="#0B7A7A"/>
+    <path d="M1008 254h-20m150 0h20" stroke-width="10"/>
+    <path d="M998 232h150" stroke-width="8"/>
+    <path d="M1042 206q-14-18 0-36t0-36M1074 206q-14-18 0-36t0-36M1106 206q-14-18 0-36t0-36" fill="none" stroke="#F17C5E" stroke-width="6"/>
+  </g>
+  <path d="M760 336h404" stroke="#231B17" stroke-width="6"/>
+  <text x="864" y="374" text-anchor="middle" font-size="24" font-weight="700" fill="#231B17">skill</text>
+  <text x="1073" y="374" text-anchor="middle" font-size="24" font-weight="700" fill="#231B17">agente</text>
+</svg>

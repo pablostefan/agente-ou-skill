@@ -1,0 +1,12 @@
+{
+  "name": "pablostefan",
+  "description": "Plugins de Pablo Stefan para o Claude Code.",
+  "owner": { "name": "Pablo Stefan" },
+  "plugins": [
+    {
+      "name": "agente-ou-skill",
+      "source": "./",
+      "description": "Skill ou agente? Uma entrevista decide, monta e confere o que vem de fora."
+    }
+  ]
+}

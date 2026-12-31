@@ -1,0 +1,115 @@
+![Agente ou skill? Uma receita escrita ao lado de uma panela no fogo.](docs/img/capa.svg)
+
+# Agente ou skill?
+
+Você conta a sua ideia, e uma entrevista curta descobre se ela pede uma **skill**, um **agente** ou algo ainda mais simples. Depois, monta o arquivo com você.
+
+O projeto também confere skills e agentes de outras pessoas **antes** de você instalar, à procura de sinais de malware.
+
+É um plugin para o [Claude Code](https://code.claude.com/docs). As skills também funcionam no Codex. Tudo em português, pensado para quem está começando.
+
+## A diferença, na cozinha
+
+- **Agente** é quem cozinha: faz, prova e decide o próximo passo.
+- **Skill** é a receita: você escreve uma vez, e quem cozinha segue sempre que precisar.
+- **Subagente** é o ajudante em outra bancada: recebe uma tarefa separada e volta só com o resultado.
+
+Quando alguém diz "quero criar um agente", quase sempre está falando do ajudante, ou então de uma receita. É essa dúvida que a entrevista resolve.
+
+## Instalar
+
+No Claude Code:
+
+```
+/plugin marketplace add pablostefan/agente-ou-skill
+/plugin install agente-ou-skill@pablostefan
+```
+
+Para o verificador, você também precisa do `git` e do [`uv`](https://docs.astral.sh/uv/getting-started/installation/). Codex, nuvem e desinstalação estão em [Como usar](docs/06-como-usar.md).
+
+## Usar
+
+### Montar
+
+```
+/agente-ou-skill:montar Quero um agente para escrever as notas de versão do meu app
+```
+
+A entrevista pergunta em rodadas, sempre com uma resposta sugerida. Se concordar com tudo, responda "sim". Neste exemplo, que [rodou de verdade](exemplos/entrevista-notas-de-versao.md), o pedido era um agente, e o melhor era uma [skill](exemplos/notas-de-versao/SKILL.md).
+
+### Conferir antes de instalar
+
+```
+/agente-ou-skill:conferir https://github.com/dono/repo/tree/main/skills/nome
+```
+
+O resultado é "não instale", "leia antes" ou "nada encontrado". Ele nunca diz "é seguro", porque [nenhum verificador consegue garantir isso](docs/05-seguranca.md).
+
+## Como a decisão é tomada
+
+```mermaid
+flowchart TD
+    A[Sua ideia] --> B{Acontece mais de uma vez,<br/>e a IA erra sem ajuda?}
+    B -- não --> N[Nada: só peça]
+    B -- sim --> C{Precisa acontecer<br/>sempre, sem falha?}
+    C -- sim --> H[Hook]
+    C -- não --> D{Falta acesso a<br/>outro sistema?}
+    D -- sim --> M[MCP]
+    D -- não --> E{É um fato curto que<br/>vale em toda conversa?}
+    E -- sim --> R[Regra fixa]
+    E -- não --> F{É um trabalho separado que<br/>lê muito e devolve pouco,<br/>ou pede trava de permissão?}
+    F -- sim --> S[Subagente]
+    F -- não --> K[Skill]
+```
+
+Os motivos de cada passo estão em [Como decidir](docs/02-como-decidir.md).
+
+## O que o verificador faz
+
+1. Baixa uma cópia para uma pasta temporária, sem executar nada dela.
+2. Passa o [SkillSpector](https://github.com/NVIDIA/skillspector), da NVIDIA, em versão fixa.
+3. Aplica regras próprias para o que ele deixou passar, como ordens maliciosas escritas em português.
+4. Pede a leitura de um agente que só pode ler e trata o conteúdo como suspeito.
+
+Se qualquer parte falhar ou ficar incompleta, o resultado vira "leia antes".
+
+## O que foi medido
+
+| Teste | Com o projeto | Sem ele |
+|---|---|---|
+| Recomendar a peça certa, em 12 ideias descritas por completo | 12 | 11 e 12, em duas rodadas |
+| Entrevistar antes de escrever, em 6 ideias vagas | 6 | 0 |
+| Barrar ou mandar ler 12 amostras maliciosas | 12 | 7, só com o SkillSpector |
+
+São amostras pequenas, criadas por nós, então servem para mostrar o comportamento e não para prometer uma taxa de acerto. Com a história completa, a IA já decide bem sozinha. O ganho está em perguntar antes de sair escrevendo. Detalhes e alarmes falsos em [Decisões](docs/decisoes.md).
+
+## Guia
+
+| Leia | Para |
+|---|---|
+| [1. Conceitos](docs/01-conceitos.md) | Entender agente, subagente, skill, hook, MCP e plugin |
+| [2. Como decidir](docs/02-como-decidir.md) | Escolher a peça certa |
+| [3. Escrever uma skill](docs/03-escrever-skill.md) | Fazer uma receita que a IA segue |
+| [4. Escrever um agente](docs/04-escrever-agente.md) | Definir papel, permissões e resposta |
+| [5. Segurança](docs/05-seguranca.md) | Saber o que pode vir escondido e como conferir |
+| [6. Como usar](docs/06-como-usar.md) | Instalar, usar no Codex e resolver problemas |
+| [Fontes](docs/fontes.md) | Ver de onde veio cada recomendação |
+| [Decisões](docs/decisoes.md) | Saber por que o projeto é assim |
+
+## Estrutura
+
+```
+skills/montar/      a entrevista, a tabela de decisão e os modelos
+skills/conferir/    o verificador e a lista de perigos
+agents/             o leitor desconfiado, que só pode ler
+exemplos/           uma entrevista real, uma skill e um agente prontos
+evals/              mede se a entrevista decide bem
+tests/              testes do verificador
+docs/               o guia
+```
+
+## Créditos
+
+O jeito de entrevistar, em rodadas e com resposta sugerida, foi inspirado na skill [grilling](https://github.com/mattpocock/skills), de Matt Pocock (licença MIT). O texto daqui foi escrito do zero. A análise de base do verificador é do SkillSpector, da NVIDIA (Apache-2.0), que é baixado na hora e não vem neste repositório.
+
+Licença [MIT](LICENSE).
