@@ -41,16 +41,7 @@ Dos dez riscos da OWASP, a mudança depois da instalação (AST07) é tratada co
 
 ## Como este projeto confere
 
-```mermaid
-flowchart LR
-    A[Link ou pasta] --> B[Cópia temporária<br/>nada é executado]
-    B --> C[SkillSpector]
-    B --> D[Regras próprias]
-    C --> E[Pior resultado vence]
-    D --> E
-    E --> F[Leitor desconfiado<br/>só pode ler]
-    F --> G[Você decide]
-```
+<img src="img/verificador.svg" width="480" alt="O link ou a pasta vira uma cópia temporária, e nada é executado. O SkillSpector e as regras próprias analisam a cópia, e o pior resultado vence. Depois, um agente que só pode ler confere o texto. O resultado é não instale, leia antes ou nada encontrado.">
 
 | Resultado | O que fazer |
 |---|---|

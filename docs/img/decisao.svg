@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 654" width="480" height="654" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#231B17">
+<title id="t">Como a decisão é tomada</title>
+<desc id="d">Cinco perguntas em sequência. Se a IA não erra ou não se repete, só peça. Se precisa acontecer sempre, hook. Se falta acesso a outro sistema, MCP. Se é um fato curto que vale em toda conversa, regra fixa. Se lê muito e devolve pouco, ou pede trava de permissão, subagente. Se nada disso, skill.</desc>
+<defs><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#231B17"/></marker></defs>
+<rect width="480" height="654" rx="12" fill="#FBF3E4"/>
+<rect x="24" y="20" width="256" height="40" rx="8" fill="#fff" stroke="#231B17" stroke-width="2"/>
+<text x="152" y="46" text-anchor="middle" fill="#231B17">Sua ideia</text>
+<path d="M152 60V88" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<rect x="24" y="90" width="256" height="64" rx="8" fill="#fff" stroke="#231B17" stroke-width="2"/>
+<text x="152" y="117" text-anchor="middle" fill="#231B17">A IA erra sem ajuda e</text>
+<text x="152" y="139" text-anchor="middle" fill="#231B17">isso se repete?</text>
+<path d="M280 122H342" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="309" y="114" font-size="15" text-anchor="middle">não</text>
+<rect x="344" y="100" width="112" height="44" rx="8" fill="#0B7A7A" stroke="#0B7A7A" stroke-width="2"/>
+<text x="400" y="128" text-anchor="middle" fill="#fff" font-weight="600">Só peça</text>
+<path d="M152 154V188" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="174" y="175" font-size="15" text-anchor="middle">sim</text>
+<rect x="24" y="190" width="256" height="64" rx="8" fill="#fff" stroke="#231B17" stroke-width="2"/>
+<text x="152" y="217" text-anchor="middle" fill="#231B17">Precisa acontecer</text>
+<text x="152" y="239" text-anchor="middle" fill="#231B17">sempre, sem falha?</text>
+<path d="M280 222H342" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="309" y="214" font-size="15" text-anchor="middle">sim</text>
+<rect x="344" y="200" width="112" height="44" rx="8" fill="#0B7A7A" stroke="#0B7A7A" stroke-width="2"/>
+<text x="400" y="228" text-anchor="middle" fill="#fff" font-weight="600">Hook</text>
+<path d="M152 254V288" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="174" y="275" font-size="15" text-anchor="middle">não</text>
+<rect x="24" y="290" width="256" height="64" rx="8" fill="#fff" stroke="#231B17" stroke-width="2"/>
+<text x="152" y="317" text-anchor="middle" fill="#231B17">Falta acesso a</text>
+<text x="152" y="339" text-anchor="middle" fill="#231B17">outro sistema?</text>
+<path d="M280 322H342" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="309" y="314" font-size="15" text-anchor="middle">sim</text>
+<rect x="344" y="300" width="112" height="44" rx="8" fill="#0B7A7A" stroke="#0B7A7A" stroke-width="2"/>
+<text x="400" y="328" text-anchor="middle" fill="#fff" font-weight="600">MCP</text>
+<path d="M152 354V388" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="174" y="375" font-size="15" text-anchor="middle">não</text>
+<rect x="24" y="390" width="256" height="64" rx="8" fill="#fff" stroke="#231B17" stroke-width="2"/>
+<text x="152" y="417" text-anchor="middle" fill="#231B17">É um fato curto que vale</text>
+<text x="152" y="439" text-anchor="middle" fill="#231B17">em toda conversa?</text>
+<path d="M280 422H342" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="309" y="414" font-size="15" text-anchor="middle">sim</text>
+<rect x="344" y="400" width="112" height="44" rx="8" fill="#0B7A7A" stroke="#0B7A7A" stroke-width="2"/>
+<text x="400" y="428" text-anchor="middle" fill="#fff" font-weight="600">Regra fixa</text>
+<path d="M152 454V488" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="174" y="475" font-size="15" text-anchor="middle">não</text>
+<rect x="24" y="490" width="256" height="64" rx="8" fill="#fff" stroke="#231B17" stroke-width="2"/>
+<text x="152" y="517" text-anchor="middle" fill="#231B17">Lê muito e devolve pouco,</text>
+<text x="152" y="539" text-anchor="middle" fill="#231B17">ou pede trava de permissão?</text>
+<path d="M280 522H342" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="309" y="514" font-size="15" text-anchor="middle">sim</text>
+<rect x="344" y="500" width="112" height="44" rx="8" fill="#0B7A7A" stroke="#0B7A7A" stroke-width="2"/>
+<text x="400" y="528" text-anchor="middle" fill="#fff" font-weight="600">Subagente</text>
+<path d="M152 554V588" fill="none" stroke="#231B17" stroke-width="2" marker-end="url(#s)"/>
+<text x="174" y="575" font-size="15" text-anchor="middle">não</text>
+<rect x="24" y="590" width="256" height="44" rx="8" fill="#0B7A7A" stroke="#0B7A7A" stroke-width="2"/>
+<text x="152" y="618" text-anchor="middle" fill="#fff" font-weight="600">Skill</text>
+
+</svg>

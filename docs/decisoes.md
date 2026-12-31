@@ -73,3 +73,7 @@ As skills `montar` e a de exemplo passam limpas. Já o repositório inteiro e a 
 O Antigravity usa outros nomes de ferramenta e exige uma lista no campo `tools`, então ignora `leitor-desconfiado.md` e o validador dele acusa um erro. Os dois formatos não cabem no mesmo arquivo, e um nome de ferramenta errado pode travar o agente por lá, segundo a [documentação](https://antigravity.google/docs/subagents).
 
 A skill `conferir` já previa essa falta: ela pede um subagente que só leia e entrega a lista de perigos. No teste de 31/12/2026, o Antigravity usou o subagente de pesquisa dele e concluiu a conferência. Um segundo arquivo de agente só valeria a pena se esse caminho falhasse no uso real.
+
+## Diagramas do README como imagem
+
+Os diagramas do README e de Segurança são arquivos SVG em `docs/img`. Antes eram desenhados pelo próprio GitHub, a partir de texto (Mermaid). Na conferência de 31/12/2026, saíram cortados ou em branco em parte das vezes, e no celular os botões do GitHub cobriam o resultado. O custo é editar o desenho à mão quando o fluxo mudar.

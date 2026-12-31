@@ -63,38 +63,13 @@ O resultado é "não instale", "leia antes" ou "nada encontrado". Ele nunca diz 
 
 ## Como a decisão é tomada
 
-```mermaid
-flowchart TD
-    A[Sua ideia] --> B{Acontece mais de uma vez,<br/>e a IA erra sem ajuda?}
-    B -- não --> N[Nada: só peça]
-    B -- sim --> C{Precisa acontecer<br/>sempre, sem falha?}
-    C -- sim --> H[Hook]
-    C -- não --> D{Falta acesso a<br/>outro sistema?}
-    D -- sim --> M[MCP]
-    D -- não --> E{É um fato curto que<br/>vale em toda conversa?}
-    E -- sim --> R[Regra fixa]
-    E -- não --> F{É um trabalho separado que<br/>lê muito e devolve pouco,<br/>ou pede trava de permissão?}
-    F -- sim --> S[Subagente]
-    F -- não --> K[Skill]
-```
+<img src="docs/img/decisao.svg" width="480" alt="Cinco perguntas em sequência. Se a IA não erra ou não se repete, só peça. Se precisa acontecer sempre, hook. Se falta acesso a outro sistema, MCP. Se é um fato curto que vale em toda conversa, regra fixa. Se lê muito e devolve pouco, ou pede trava de permissão, subagente. Se nada disso, skill.">
 
 Os motivos de cada passo estão em [Como decidir](docs/02-como-decidir.md).
 
 ## O que o verificador faz
 
-```mermaid
-flowchart TD
-    A[Link ou pasta] --> B[Cópia temporária,<br/>nada é executado]
-    B --> C[SkillSpector,<br/>da NVIDIA]
-    B --> D[Regras próprias,<br/>também em português]
-    C --> E[O pior resultado vence]
-    D --> E
-    E --> F[Leitura por um agente<br/>que só pode ler]
-    F --> G{Resultado}
-    G --> H[Não instale]
-    G --> I[Leia antes]
-    G --> J[Nada encontrado]
-```
+<img src="docs/img/verificador.svg" width="480" alt="O link ou a pasta vira uma cópia temporária, e nada é executado. O SkillSpector e as regras próprias analisam a cópia, e o pior resultado vence. Depois, um agente que só pode ler confere o texto. O resultado é não instale, leia antes ou nada encontrado.">
 
 O [SkillSpector](https://github.com/NVIDIA/skillspector) roda em versão fixa. Se qualquer parte falhar ou ficar incompleta, o resultado vira "leia antes".
 
