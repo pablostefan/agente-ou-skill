@@ -8,7 +8,7 @@ Você conta a sua ideia, e uma entrevista curta descobre se ela pede uma **skill
 
 O projeto também confere skills e agentes de outras pessoas **antes** de você instalar, à procura de sinais de malware.
 
-É um plugin para o [Claude Code](https://code.claude.com/docs) e o [Antigravity](https://antigravity.google/docs/plugins), em português e pensado para quem está começando. As skills também podem ser copiadas para o Codex.
+É um plugin para o [Claude Code](https://code.claude.com/docs) e o [Antigravity](https://antigravity.google/docs/plugins), em português e pensado para quem está começando. As duas skills também funcionam no Codex, copiadas à mão e [chamadas pelo nome](docs/06-como-usar.md#codex).
 
 Veio ver como o projeto foi feito? Vá para [Para quem avalia o código](#para-quem-avalia-o-código).
 

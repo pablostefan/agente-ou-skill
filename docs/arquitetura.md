@@ -54,8 +54,8 @@ O que continua fora do alcance está em [Segurança](05-seguranca.md).
 | | Claude Code | Antigravity | Codex |
 |---|---|---|---|
 | Instalação | Plugin | Plugin | Cópia das pastas |
-| Quem faz a leitura isolada | `leitor-desconfiado` | Subagente de leitura da própria ferramenta | Subagente de leitura, ou você |
-| Testado em uso | Sim | Sim, no terminal, em 31/12/2026 | Ainda não |
+| Quem faz a leitura isolada | `leitor-desconfiado` | Subagente de leitura da própria ferramenta | Subagente comum, sem garantia de que só leia, ou você |
+| Testado em uso | Sim | Sim, no terminal, em 31/12/2026 | Sim, no terminal, em 31/12/2026, chamando pelo nome |
 
 ## Como a qualidade é conferida
 

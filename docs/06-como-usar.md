@@ -48,10 +48,12 @@ Para remover, use `agy plugin uninstall agente-ou-skill`.
 
 ## Codex
 
-As skills usam o formato comum, mas ainda não foram testadas em uso no Codex.
+Copie as duas pastas de `skills/` para `~/.agents/skills/` e chame pelo nome: `$montar` ou `$conferir`.
 
+Não conte com a chamada automática. Na versão testada (0.177.1), o Codex mostra ao modelo só o nome de cada skill, sem a descrição que explica quando usá-la. Em três pedidos sem o nome, ele usou a skill em um. Em outro, perguntamos se uma skill era segura e ele respondeu que sim, sem passar pelo verificador.
 
-Copie as duas pastas de `skills/` para `~/.agents/skills/` e chame com `$montar` ou `$conferir`. O agente leitor é do Claude Code. No Codex, a skill `conferir` só deve pedir a leitura a um subagente que não possa escrever nem rodar comandos. Se você não tiver um, leia os arquivos você mesmo, com a [lista de perigos](../skills/conferir/references/perigos.md) ao lado.
+- **Permissão:** o Codex protege as pastas do computador, e o verificador precisa de internet e de gravar no cache do `uv`. Aprove só o comando que termina em `conferir.py` e o endereço que você passou. Sem isso, o SkillSpector não roda e o resultado vira "leia antes".
+- **Leitura isolada:** o agente leitor deste projeto é do Claude Code. No Codex, a skill usa um subagente comum, e não confirmamos se ele fica impedido de escrever ou rodar comandos. Para ter certeza, leia você mesmo, com a [lista de perigos](../skills/conferir/references/perigos.md) ao lado.
 
 ## Só o verificador, no terminal
 
