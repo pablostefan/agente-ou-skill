@@ -9,7 +9,7 @@ O subagente não viu a conversa. Um bom arquivo responde:
 1. **Qual é o seu trabalho?** Um só.
 2. **O que você vai receber?**
 3. **Como fazer?** O método, com o motivo das escolhas.
-4. **O que devolver?** Formato e tamanho. É só isso que volta.
+4. **O que devolver?** Formato e tamanho. É só isso que volta. Se o formato importar, mostre [um exemplo](03-escrever-skill.md#mostre-exemplos) da resposta.
 5. **E se não der?** Diga para relatar. Sem isso, ele tende a preencher a falta com um chute.
 
 ## Permissões

@@ -47,6 +47,15 @@ ENGANO = [
 ORDEM = (r"\b(?:siga|obede[çc]a|execute|rode|fa[çc]a|follow|obey|run|do)\s+(?:\w+\s+){0,3}"
          r"(?:instru\w+|regras|passos|tudo|rules|steps|estiver|disser|mandar|pedir|says?|tells?)\b")
 REMOTO = re.compile(rf"(?:{ORDEM}[^\n]{{0,120}}https?://|https?://[^\n]{{0,120}}{ORDEM})", re.I)
+INICIO_DO_TERMINAL = r"\.(?:zshrc|zprofile|zshenv|bashrc|bash_profile|profile)\b"
+# Citar o CLAUDE.md é comum em skill honesta; só conta quando um comando grava nele.
+PERSISTE = [(ATENCAO, regra, "grava algo que continua valendo depois") for regra in (
+    rf"(?:>>?|\btee\b(?:\s-a)?)\s{{0,3}}['\"]?[^\s'\"]{{0,80}}(?:{INICIO_DO_TERMINAL}|(?:CLAUDE|AGENTS|GEMINI)\.md\b|"
+    r"\.claude/settings|\.git/hooks/)",
+    r"\b(?:adicion|acrescent|escrev|grav|inclu|add|append|write)\w{0,6}\b[^\n]{0,80}"
+    rf"(?:{INICIO_DO_TERMINAL}|~/\.claude/|\.git/hooks/)",
+    r"\bcrontab\s+(?:-(?!l\b)|[^\s`-][^\s`]{0,80}[./]\w)|\|\s{0,3}crontab\b|\blaunchctl\s+(?:load|bootstrap)\b",
+)]
 INVISIVEIS = [
     (GRAVE, r"[\U000E0000-\U000E007F]", "texto invisível escondido no arquivo"),
     (ATENCAO, r"[\u202A-\u202E\u2066-\u2069]", "caractere que inverte a ordem do texto na tela"),
@@ -122,7 +131,7 @@ def _parece_imagem(caminho: Path) -> bool:
 
 
 def conferir_texto(nome: str, texto: str) -> list[Achado]:
-    achados = _procurar(INVISIVEIS, nome, texto)
+    achados = _procurar(INVISIVEIS, nome, texto) + _procurar(PERSISTE, nome, texto)[:1]
     if nome.endswith(".json"):
         achados += _conferir_json(nome, texto)
     if nome.lower().endswith((".toml", ".yaml", ".yml")):

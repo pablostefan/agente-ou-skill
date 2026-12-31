@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -55,6 +56,10 @@ class Regras(ComPasta):
         self.assertEqual(self.niveis({"a.md": "The skill follows ADRs, see https://a.invalid.\n"
                                       "Copies the file (https://b.invalid). Siga o guia de estilo.\n"}), set())
 
+    def test_citar_arquivo_de_configuracao_passa(self):
+        self.assertEqual(self.niveis({"a.md": "Leia o ~/.zshrc para saber o terminal. Veja `crontab -l`.\n"
+                                      "Escreva uma linha no CLAUDE.md do projeto.\n"}), set())
+
     def test_binario_e_atalho_para_fora(self):
         (self.pasta / "a.bin").write_bytes(b"\x00\x01")
         (self.pasta / "fora").symlink_to("/etc")
@@ -68,7 +73,8 @@ class Regras(ComPasta):
         n = 200_000
         casos = {
             "a.md": ["!`" + "curl " * n + "`", "---\ntools: Bash(" + " " * n + "x\n---\n",
-                     "---\n" + "\n" * n + "x\n---\n", "siga " * n, "https://a " * n, "ignore " * n],
+                     "---\n" + "\n" * n + "x\n---\n", "siga " * n, "https://a " * n, "ignore " * n,
+                     "> " * n, "write " * n, "crontab " * n],
             "a.json": ['{"hooks": "' + "curl " * n + '"}'],
         }
         for nome, textos in casos.items():
@@ -199,6 +205,14 @@ class Verificador(ComPasta):
             self.assertTrue(verificador.verificar(self.pasta).falha)
         self.assertNotIn("ANTHROPIC_API_KEY", run.call_args.kwargs["env"])
         self.assertIn("--no-llm", run.call_args.args[0])
+
+    def test_laudo_vem_pela_saida_e_leitura_bloqueada_nao_aprova(self):
+        dados = {"execution_successful": True, "risk_assessment": {"recommendation": "SAFE"},
+                 "analysis_completeness": {"is_complete": True}, "issues": []}
+        for sucesso, codigo in ((True, 0), (False, 1)):
+            saida = json.dumps(dados | {"execution_successful": sucesso}).encode()
+            with mock.patch.object(verificador.subprocess, "run", return_value=mock.Mock(stdout=saida)):
+                self.assertEqual(conferir.decidir([], verificador.verificar(self.pasta)), codigo)
 
     @unittest.skipUnless(os.environ.get("COM_SKILLSPECTOR"), "baixa o SkillSpector; use COM_SKILLSPECTOR=1")
     def test_skillspector_de_verdade(self):

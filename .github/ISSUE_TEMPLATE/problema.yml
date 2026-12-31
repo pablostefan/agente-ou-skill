@@ -1,0 +1,25 @@
+name: Algo não funcionou
+description: Erro, alarme falso ou recomendação errada
+labels: [bug]
+body:
+  - type: dropdown
+    id: parte
+    attributes:
+      label: Onde aconteceu
+      options: [Na entrevista (montar), No verificador (conferir), Na instalação, Na documentação]
+    validations: { required: true }
+  - type: textarea
+    id: relato
+    attributes:
+      label: O que você fez e o que aconteceu
+      description: Cole o comando e a resposta. Tire senhas e dados pessoais antes.
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ferramenta e sistema
+      placeholder: Claude Code no macOS

@@ -34,25 +34,26 @@ def verificar(alvo: Path) -> Laudo:
     ambiente["LANGSMITH_TRACING"] = "false"
     # Pasta vazia: o alvo não consegue plantar configuração nem módulo para o verificador carregar.
     with tempfile.TemporaryDirectory(prefix="skillspector-") as vazia:
-        saida = Path(vazia) / "laudo.json"
-        comando = [*COMANDO, "scan", str(alvo), "--no-llm", "--format", "json", "--output", str(saida)]
+        # A proteção do Codex bloqueia a pasta padrão de ferramentas do uv.
+        ambiente["UV_TOOL_DIR"] = str(Path(vazia) / "uv")
+        comando = [*COMANDO, "scan", str(alvo), "--no-llm", "--format", "json"]
         try:
-            subprocess.run(comando, cwd=vazia, env=ambiente, capture_output=True, timeout=LIMITE_SEGUNDOS)
+            fim = subprocess.run(comando, cwd=vazia, env=ambiente, capture_output=True, timeout=LIMITE_SEGUNDOS)
         except FileNotFoundError:
             return Laudo(falha="o uv não está instalado (https://docs.astral.sh/uv/)")
         except subprocess.TimeoutExpired:
             return Laudo(falha=f"passou de {LIMITE_SEGUNDOS // 60} minutos; confira uma pasta menor")
-        try:
-            return ler_laudo(json.loads(saida.read_text(encoding="utf-8")))
-        except FileNotFoundError:
-            return Laudo(falha="não gerou laudo; sem internet na primeira vez ele não instala")
-        except (ValueError, KeyError, TypeError, AttributeError):
-            return Laudo(falha="o laudo veio num formato inesperado")
+    if not fim.stdout.strip():
+        return Laudo(falha="não gerou laudo; ele precisa de internet na primeira vez e de gravar no cache do uv")
+    try:
+        return ler_laudo(json.loads(fim.stdout))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return Laudo(falha="o laudo veio num formato inesperado")
 
 
 def ler_laudo(dados: dict) -> Laudo:
     if dados["execution_successful"] is not True:
-        return Laudo(falha="a execução não terminou")
+        return Laudo(falha="não conseguiu ler o alvo; a proteção da sua ferramenta pode ter bloqueado")
     itens = [
         f"{i['severity']}: {i['category']} em {nome_seguro(str(i['location']['file']))}:{i['location']['start_line']}"
         for i in dados["issues"]

@@ -1,0 +1,14 @@
+name: Ideia
+description: Sugira uma melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    id: caso
+    attributes:
+      label: Em que situação você sentiu falta disso?
+      description: Um caso real ajuda mais do que a solução pronta.
+    validations: { required: true }
+  - type: textarea
+    id: proposta
+    attributes:
+      label: O que você imagina

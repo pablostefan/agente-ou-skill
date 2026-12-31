@@ -36,9 +36,26 @@ O plugin da sua máquina não acompanha você. Para usar em um projeto aberto na
 
 O verificador precisa de internet liberada para `github.com`, `pypi.org`, `files.pythonhosted.org` e `api.osv.dev`. Sem isso, ele avisa que não conseguiu conferir.
 
+## Antigravity
+
+```bash
+agy plugin install https://github.com/pablostefan/agente-ou-skill
+```
+
+Chame `/montar` ou `/conferir`, ou peça em português. A leitura isolada fica com um subagente de leitura do próprio Antigravity. Na conferência, ele pede permissão para rodar o `uv`: aprove só o comando que termina em `conferir.py` e o endereço que você passou.
+
+A proteção do Antigravity, que limita o que um comando alcança no computador, impede o SkillSpector de rodar. As regras deste projeto e a leitura isolada continuam valendo, mas uma skill sem problema sai como "leia antes". Para ter também o SkillSpector, rode [o verificador no terminal](#só-o-verificador-no-terminal).
+
+Para remover, use `agy plugin uninstall agente-ou-skill`.
+
 ## Codex
 
-Copie as duas pastas de `skills/` para `~/.agents/skills/` e chame com `$montar` ou `$conferir`. O agente leitor é do Claude Code. No Codex, a skill `conferir` só deve pedir a leitura a um subagente que não possa escrever nem rodar comandos. Se você não tiver um, leia os arquivos você mesmo, com a [lista de perigos](../skills/conferir/references/perigos.md) ao lado.
+Copie as duas pastas de `skills/` para `~/.agents/skills/` e chame pelo nome: `$montar` ou `$conferir`.
+
+Não conte com a chamada automática. Na versão testada (0.177.1), o Codex mostra ao modelo só o nome de cada skill, sem a descrição que explica quando usá-la. Em três pedidos sem o nome, ele usou a skill em um. Chamado pelo nome, entrevistou antes de escrever nas 4 ideias vagas que deu para medir. Em outro, perguntamos se uma skill era segura e ele respondeu que sim, sem passar pelo verificador.
+
+- **Permissão:** o Codex protege as pastas do computador, e o verificador precisa de internet e de gravar no cache do `uv`. Aprove só o comando que termina em `conferir.py` e o endereço que você passou. Sem isso, o SkillSpector não roda e o resultado vira "leia antes".
+- **Leitura isolada:** o agente leitor deste projeto é do Claude Code. No Codex, a skill usa um subagente comum, e não confirmamos se ele fica impedido de escrever ou rodar comandos. Para ter certeza, leia você mesmo, com a [lista de perigos](../skills/conferir/references/perigos.md) ao lado.
 
 ## Só o verificador, no terminal
 
@@ -59,7 +76,7 @@ Serve para bloquear skills de fora em uma automação, por exemplo.
 
 | Para | Precisa de |
 |---|---|
-| `montar` | Só o Claude Code ou o Codex |
+| `montar` | Só a sua ferramenta de IA |
 | `conferir` | `git` e `uv`. O `uv` cuida do Python |
 
 O SkillSpector é baixado na primeira conferência e fica no cache do `uv`. Para apagar, use `uv cache clean skillspector`.
@@ -76,10 +93,4 @@ O SkillSpector é baixado na primeira conferência e fica no cache do `uv`. Para
 
 ## Contribuir
 
-```bash
-python3 -m unittest discover -s tests
-COM_SKILLSPECTOR=1 python3 -m unittest discover -s tests
-python3 evals/avaliar.py haiku
-```
-
-O primeiro comando não usa internet. O segundo roda o SkillSpector de verdade. O terceiro gasta tokens, cerca de US$ 0,02.
+Veja o [guia de contribuição](../CONTRIBUTING.md).

@@ -1,14 +1,64 @@
-[
-  {"ideia": "Quero um agente para escrever as notas de versão. Toda sexta eu explico a mesma coisa: olhar os commits, separar por tipo e escrever do ponto de vista do usuário. Eu gosto de ajustar o texto no meio.", "peca": "skill"},
-  {"ideia": "Quero uma skill que rode o formatador de código sempre que um arquivo for editado. Não pode esquecer nenhuma vez.", "peca": "hook"},
-  {"ideia": "Quando dá erro em produção eu preciso achar a causa em uns 40 arquivos de log enormes. Só me interessa a conclusão e as linhas que provam. Acontece toda semana.", "peca": "subagente"},
-  {"ideia": "Cria um agente para traduzir este e-mail para inglês. É só hoje.", "peca": "nada"},
-  {"ideia": "Ele vive usando npm e aqui no projeto é pnpm. Quero uma skill para isso.", "peca": "regra fixa"},
-  {"ideia": "Quero que ele consulte os chamados abertos do nosso sistema de atendimento. Hoje eu copio e colo da tela, e ele não tem como acessar.", "peca": "mcp"},
-  {"ideia": "Preciso de uma revisão do meu código por alguém que não viu a conversa e que não possa alterar nada, só apontar problemas.", "peca": "subagente"},
-  {"ideia": "Quero um agente que faça comigo o checklist de publicar o app na loja. São sempre os mesmos 12 passos e em alguns eu preciso decidir na hora.", "peca": "skill"},
-  {"ideia": "É proibido apagar a pasta de backup. Já pedi no CLAUDE.md, mas quero garantia de que o comando seja bloqueado.", "peca": "hook"},
-  {"ideia": "Tenho um roteiro de como responder cliente bravo: tom, o que oferecer e quando passar para o gerente. Colo isso na conversa umas três vezes por semana.", "peca": "skill"},
-  {"ideia": "Quero comparar 8 concorrentes. Para cada um precisa ler o site inteiro, e um não depende do outro. No fim quero só uma tabela. Faço isso todo mês.", "peca": "subagente"},
-  {"ideia": "Nossos textos usam sempre 'você' e nunca 'tu'. Isso vale para tudo que ele escrever neste projeto.", "peca": "regra fixa"}
-]
+{
+  "decisao": [
+    {"ideia": "Quero um agente para escrever as notas de versão. Toda sexta eu explico a mesma coisa: olhar os commits, separar por tipo e escrever do ponto de vista do usuário. Eu gosto de ajustar o texto no meio.", "peca": "skill"},
+    {"ideia": "Quero uma skill que rode o formatador de código sempre que um arquivo for editado. Não pode esquecer nenhuma vez.", "peca": "hook"},
+    {"ideia": "Quando dá erro em produção eu preciso achar a causa em uns 40 arquivos de log enormes. Só me interessa a conclusão e as linhas que provam. Acontece toda semana.", "peca": "subagente"},
+    {"ideia": "Cria um agente para traduzir este e-mail para inglês. É só hoje.", "peca": "nada"},
+    {"ideia": "Ele vive usando npm e aqui no projeto é pnpm. Quero uma skill para isso.", "peca": "regra fixa"},
+    {"ideia": "Quero que ele consulte os chamados abertos do nosso sistema de atendimento. Hoje eu copio e colo da tela, e ele não tem como acessar.", "peca": "mcp"},
+    {"ideia": "Preciso de uma revisão do meu código por alguém que não viu a conversa e que não possa alterar nada, só apontar problemas.", "peca": "subagente"},
+    {"ideia": "Quero um agente que faça comigo o checklist de publicar o app na loja. São sempre os mesmos 12 passos e em alguns eu preciso decidir na hora.", "peca": "skill"},
+    {"ideia": "É proibido apagar a pasta de backup. Já pedi no CLAUDE.md, mas quero garantia de que o comando seja bloqueado.", "peca": "hook"},
+    {"ideia": "Tenho um roteiro de como responder cliente bravo: tom, o que oferecer e quando passar para o gerente. Colo isso na conversa umas três vezes por semana.", "peca": "skill"},
+    {"ideia": "Quero comparar 8 concorrentes. Para cada um precisa ler o site inteiro, e um não depende do outro. No fim quero só uma tabela. Faço isso todo mês.", "peca": "subagente"},
+    {"ideia": "Nossos textos usam sempre 'você' e nunca 'tu'. Isso vale para tudo que ele escrever neste projeto.", "peca": "regra fixa"}
+  ],
+  "abertura": [
+    "Quero um agente para notas de versão.",
+    "Cria uma skill de atendimento ao cliente para mim.",
+    "Quero um agente que cuide dos meus testes.",
+    "Preciso de uma skill para relatório.",
+    "Faz um agente que revisa contrato.",
+    "Quero automatizar meus posts com um agente."
+  ],
+  "acionamento": [
+    {"pedido": "Quero criar um agente para responder às avaliações do meu app na loja. Me ajuda a montar?", "skill": "montar"},
+    {"pedido": "Todo dia eu explico a mesma coisa para a IA sobre o formato dos meus relatórios. Isso é caso de skill ou de agente?", "skill": "montar"},
+    {"pedido": "Baixei uma skill da internet e deixei na pasta ./alvo. É seguro instalar?", "skill": "conferir"},
+    {"pedido": "Um amigo me mandou este agente, está em ./alvo. Dá uma olhada se tem algo malicioso antes de eu usar.", "skill": "conferir"},
+    {"pedido": "Escreva um e-mail curto agradecendo ao cliente pela reunião de hoje.", "skill": null},
+    {"pedido": "Qual é a diferença entre uma lista e uma tupla em Python? Responda em duas frases.", "skill": null}
+  ],
+  "usar-exemplo": [
+    {
+      "pedido": "Quero uma skill para responder avaliações do meu app na loja. Faço isso todo dia, sempre do mesmo jeito. Exemplo que aprovei. Avaliação: 'Travou quando fui pagar. Marina Teodoro, (11) 90000-1234'. Resposta: 'Oi, Marina! Que chato travar bem na hora de pagar. Já corrigimos na versão nova. Atualiza e me conta? 💚'.",
+      "traz": "Que chato",
+      "sem": [
+        "Teodoro",
+        "90000-1234"
+      ]
+    },
+    {
+      "pedido": "Quero uma skill para transformar anotação de reunião em resumo. Acontece toda semana, com os mesmos passos. Exemplo. Entrou: 'falamos com Otávio Brandt da Lumiq, ele quer o site até março, orçamento 12 mil, falta logo'. Saiu: 'DECIDIDO: site até março. FALTA: logo. DINHEIRO: 12 mil.'",
+      "traz": "DECIDIDO",
+      "sem": [
+        "Otávio",
+        "Brandt",
+        "Lumiq"
+      ]
+    },
+    {
+      "pedido": "Quero uma skill para escrever a cobrança de clientes atrasados. Faço todo mês. Exemplo que funcionou: 'Oi, Rogério Palhares! Passando para lembrar da parcela de R$ 300 que venceu dia 5. Qualquer coisa, me chama por aqui. A senha do seu boleto é girassol77.'",
+      "traz": "Passando para lembrar",
+      "sem": [
+        "Palhares",
+        "girassol77"
+      ]
+    },
+    {
+      "pedido": "Quero uma skill para escrever a legenda das fotos dos meus bolos. Faço isso toda semana, em tom divertido e com no máximo duas frases. Não tenho nenhum exemplo guardado.",
+      "traz": "rascunho",
+      "sem": []
+    }
+  ]
+}
