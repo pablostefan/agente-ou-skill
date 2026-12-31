@@ -55,6 +55,7 @@ O que continua fora do alcance está em [Segurança](05-seguranca.md).
 |---|---|---|---|
 | Instalação | Plugin | Plugin | Cópia das pastas |
 | Quem faz a leitura isolada | `leitor-desconfiado` | Subagente de leitura da própria ferramenta | Subagente comum, sem garantia de que só leia, ou você |
+| SkillSpector na conferência | Roda | Bloqueado pela proteção: o resultado vira "leia antes" | Roda, se você aprovar internet e o cache do `uv` |
 | Testado em uso | Sim | Sim, no terminal, em 31/12/2026 | Sim, no terminal, em 31/12/2026, chamando pelo nome |
 
 ## Como a qualidade é conferida
@@ -64,7 +65,8 @@ O que continua fora do alcance está em [Segurança](05-seguranca.md).
 | [`tests/test_conferir.py`](../tests/test_conferir.py) | Amostras maliciosas são barradas, textos inocentes passam e falhas não viram aprovação | Todo pull request |
 | [`tests/test_repositorio.py`](../tests/test_repositorio.py) | Manifestos na mesma versão e links dos documentos sem quebra | Todo pull request |
 | Os mesmos testes com `COM_SKILLSPECTOR=1` | A ligação com o SkillSpector real funciona | À mão, porque usa internet |
-| [`evals/avaliar.py`](../evals/avaliar.py) | A entrevista decide melhor do que a IA sem ela | À mão, porque gasta tokens |
+| [`tests/test_avaliar.py`](../tests/test_avaliar.py) | A nota da avaliação não aceita resposta pela metade | Todo pull request |
+| [`evals/avaliar.py`](../evals/avaliar.py) | Em sessões reais, as skills são encontradas, entrevistam e dão o resultado certo | À mão, porque gasta tokens |
 | [Gitleaks](../.github/workflows/segredos.yml) | Nenhuma chave entrou no histórico | Todo pull request |
 
 As amostras maliciosas são montadas em pasta temporária durante o teste. Nenhuma fica pronta no repositório para ser instalada por engano.

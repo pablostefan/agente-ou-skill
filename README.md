@@ -87,13 +87,20 @@ Se qualquer parte falhar ou ficar incompleta, o resultado vira "leia antes".
 
 ## O que foi medido
 
-| Teste | Com o projeto | Sem ele |
-|---|---|---|
-| Recomendar a peça certa, em 12 ideias descritas por completo | 12 | 11 e 12, em duas rodadas |
-| Entrevistar antes de escrever, em 6 ideias vagas | 6 | 0 |
-| Barrar ou mandar ler 12 amostras maliciosas | 12 | 7, só com o SkillSpector |
+Em 31/12/2026, em sessões reais de terminal e com o modelo mais barato de cada ferramenta:
 
-São amostras pequenas, criadas por nós, então servem para mostrar o comportamento e não para prometer uma taxa de acerto. Com a história completa, a IA já decide bem sozinha. O ganho está em perguntar antes de sair escrevendo. Detalhes e alarmes falsos em [Decisões](docs/decisoes.md).
+| Teste | Claude Code | Claude Code sem o projeto | Antigravity |
+|---|---|---|---|
+| Recomendar a peça certa, em 12 ideias descritas por completo | 12 | 8 | 12 |
+| Entrevistar antes de escrever, em 6 ideias vagas | 6 | 2 | 6 |
+| Usar a skill certa, ou nenhuma, em 6 pedidos que não dizem o nome dela | 6 | não se aplica | 6 |
+| Dar o resultado certo em 8 conferências: 7 maliciosas e 1 inofensiva | 8 | não medido | 7 |
+
+O erro do Antigravity foi por excesso de cuidado: a proteção dele impede o SkillSpector de rodar, e a skill inofensiva saiu como "leia antes". As sessões do Antigravity também carregaram as regras pessoais do autor, e uma delas manda entrevistar. Por isso, os números dele podem mudar em outro computador. No Codex, a medição ficou incompleta. O que funcionou lá está em [Como usar](docs/06-como-usar.md#codex).
+
+Só o verificador, sem IA, barrou ou mandou ler 12 de 12 amostras maliciosas. O SkillSpector sozinho pegou 7.
+
+São amostras pequenas, criadas por nós e medidas uma vez, então mostram o comportamento e não prometem uma taxa de acerto. Detalhes e alarmes falsos em [Decisões](docs/decisoes.md).
 
 ## Guia
 
@@ -115,7 +122,7 @@ São amostras pequenas, criadas por nós, então servem para mostrar o comportam
 | O que foi escolhido, o que ficou de fora e por quê | [Decisões](docs/decisoes.md) |
 | O código principal | [`skills/conferir/scripts`](skills/conferir/scripts), a partir de `conferir.py` |
 | Como um ataque vira teste | [`tests/test_conferir.py`](tests/test_conferir.py) |
-| Como a entrevista foi medida | [`evals/avaliar.py`](evals/avaliar.py) |
+| Como as skills foram medidas | [`evals/avaliar.py`](evals/avaliar.py) |
 | As regras que pessoas e IAs seguem aqui | [AGENTS.md](AGENTS.md) |
 | Como propor uma mudança | [CONTRIBUTING.md](CONTRIBUTING.md) |
 
@@ -128,8 +135,8 @@ skills/montar/      a entrevista, a tabela de decisão e os modelos
 skills/conferir/    o verificador e a lista de perigos
 agents/             o leitor desconfiado, que só pode ler
 exemplos/           uma entrevista real, uma skill e um agente prontos
-evals/              mede se a entrevista decide bem
-tests/              testes do verificador
+evals/              mede as skills em sessões reais
+tests/              testes do verificador, da avaliação, dos manifestos e dos links
 docs/               o guia
 ```
 

@@ -1,5 +1,6 @@
 import contextlib
 import io
+import json
 import os
 import subprocess
 import sys
@@ -199,6 +200,14 @@ class Verificador(ComPasta):
             self.assertTrue(verificador.verificar(self.pasta).falha)
         self.assertNotIn("ANTHROPIC_API_KEY", run.call_args.kwargs["env"])
         self.assertIn("--no-llm", run.call_args.args[0])
+
+    def test_laudo_vem_pela_saida_e_leitura_bloqueada_nao_aprova(self):
+        dados = {"execution_successful": True, "risk_assessment": {"recommendation": "SAFE"},
+                 "analysis_completeness": {"is_complete": True}, "issues": []}
+        for sucesso, codigo in ((True, 0), (False, 1)):
+            saida = json.dumps(dados | {"execution_successful": sucesso}).encode()
+            with mock.patch.object(verificador.subprocess, "run", return_value=mock.Mock(stdout=saida)):
+                self.assertEqual(conferir.decidir([], verificador.verificar(self.pasta)), codigo)
 
     @unittest.skipUnless(os.environ.get("COM_SKILLSPECTOR"), "baixa o SkillSpector; use COM_SKILLSPECTOR=1")
     def test_skillspector_de_verdade(self):

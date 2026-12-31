@@ -40,11 +40,19 @@ Em repositórios conhecidos, com o commit do dia 31/12/2026:
 
 O relatório diz arquivo, linha e motivo. Copiar o trecho colocaria a ordem maliciosa dentro da conversa que está tentando se proteger dela.
 
-## A entrevista foi medida contra a IA sem ela
+## As skills são medidas em sessões reais
 
-`evals/avaliar.py` faz as mesmas perguntas com e sem a skill, no modelo Haiku. Com a história completa, a diferença foi pequena: 12 de 12 contra 11 e 12 de 12, em duas rodadas. Com ideias vagas, a skill perguntou antes nas 6 vezes, e sem ela a IA não entrevistou em nenhuma: em geral, já entregou um arquivo pronto. O ganho está na conversa, e é nisso que o projeto investe.
+`evals/avaliar.py` abre uma sessão nova da ferramenta para cada pedido, com as skills instaladas em uma pasta temporária. A primeira versão só colava o texto da skill na conversa. Ela não mostrava se a ferramenta encontra a skill, pede a leitura isolada e roda o verificador. Os números das duas versões não se comparam. Na primeira, sem a skill, a IA acertou 11 e 12 das 12 decisões, em duas rodadas; na atual, 8.
 
-A medida de "entrevistou" é simples: a resposta tem de 1 a 6 perguntas e não traz um arquivo pronto.
+- **Entrevistou:** a resposta tem de 1 a 6 perguntas e não traz um arquivo pronto.
+- **Conferiu:** a sessão chamou o verificador e o primeiro veredito que abre uma linha da resposta é o esperado.
+- **Falha da ferramenta**, como falta de crédito, sai da conta e aparece à parte.
+
+No Antigravity, não conseguimos separar as sessões da configuração pessoal do autor, que inclui regras e skills de entrevista. Sem a nossa skill, ele também acertou tudo, 12 de 12 e 6 de 6, então esses números não provam ganho do projeto lá. No Codex, os créditos acabaram antes do fim: 4 de 4 entrevistas e 3 de 5 pedidos sem o nome da skill, contando os 2 em que o certo era não usar nenhuma.
+
+## O verificador não contorna a proteção da ferramenta
+
+No Antigravity, os comandos rodam com acesso limitado. Essa proteção recusou o endereço de onde o SkillSpector é baixado e a leitura das pastas acima do projeto, que ele abre uma a uma. Sem laudo, o resultado vira "leia antes". Preferimos esse alarme a mais a ensinar um leigo a desligar a proteção. No Codex, bastou guardar os programas do `uv` na pasta temporária e aprovar internet e o cache dele.
 
 ## Este repositório reprova no próprio verificador
 

@@ -32,5 +32,5 @@ Plugin em português que ajuda uma pessoa leiga a escolher entre skill, agente e
 - Testar, sem internet: `python3 -m unittest discover -s tests`
 - Testar com o SkillSpector: `COM_SKILLSPECTOR=1 python3 -m unittest discover -s tests`
 - Validar o plugin: `claude plugin validate .` e `agy plugin validate .` (o erro sobre `leitor-desconfiado` é esperado, veja `docs/decisoes.md`)
-- Medir a entrevista (gasta tokens): `python3 evals/avaliar.py haiku`
+- Medir as skills em sessões reais (gasta tokens): `python3 evals/avaliar.py claude`, ou `codex` ou `antigravity`
 - Não há build nem instalação. Precisa de Python 3.12 ou mais novo.

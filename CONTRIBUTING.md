@@ -22,7 +22,7 @@ python3 -m unittest discover -s tests
 |---|---|
 | Uma regra do verificador | Uma amostra que falha sem a regra e um texto inocente que continua passando, em `tests/` |
 | A versão do SkillSpector | `COM_SKILLSPECTOR=1 python3 -m unittest discover -s tests`, que usa internet |
-| A entrevista | `python3 evals/avaliar.py haiku`, que gasta cerca de US$ 0,02, com o resultado no pull request |
+| O texto de uma skill | `python3 evals/avaliar.py claude` (ou `codex`, ou `antigravity`), com o resultado no pull request. São 50 conversas curtas, que gastam a sua cota e podem rodar `uv run` no seu computador: leia antes as skills e amostras que mudaram |
 | Uma recomendação nos guias | A origem em [fontes](docs/fontes.md) |
 | Uma escolha do projeto | O motivo em [decisões](docs/decisoes.md) |
 | A versão do plugin | O mesmo número nos dois `plugin.json` e uma entrada no [histórico](CHANGELOG.md) |
